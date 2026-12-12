@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Materiais e exercícios de revisão de Fundamentos de Programação em Python.">
+  <title>Prática — Fundamentos de Programação</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Fundamentos de Programação, início">
+        <span class="brand-mark">FP</span>
+        <span>FP · Python</span>
+      </a>
+      <p class="side-label">CONTEÚDO</p>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span> Visão geral</button>
+        <button class="nav-link" data-view="study"><span class="nav-icon">▤</span> Matéria</button>
+        <button class="nav-link" data-view="quiz"><span class="nav-icon">□</span> Quizz</button>
+        <button class="nav-link" data-view="method"><span class="nav-icon">≡</span> Métodos</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span>FUNDAMENTOS DE PROGRAMAÇÃO</span>
+        <span id="today-label"></span>
+      </header>
+
+      <section id="home-view" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">MATERIAL DE APOIO · PYTHON</p>
+            <h1>Fundamentos de programação</h1>
+            <p class="hero-text">Apontamentos de revisão e exercícios sobre seis tópicos do programa.</p>
+            <button class="button button-dark" data-go="study">Consultar matéria <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">SECÇÕES</p><h2>Conteúdos</h2></div>
+          <span class="quiet" id="bank-count"></span>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card" data-go="study">
+            <span class="feature-icon icon-paper">▤</span><span class="card-arrow">↗</span>
+            <span class="feature-title">Rever matéria</span>
+            <span class="feature-desc">Seis temas, explicados de forma direta e com exemplos.</span>
+            <span class="card-foot">6 TEMAS <span>→</span></span>
+          </button>
+          <button class="feature-card" data-go="quiz">
+            <span class="feature-icon icon-check">Q</span><span class="card-arrow">↗</span>
+            <span class="feature-title">Quizz</span>
+            <span class="feature-desc">20 perguntas aleatórias para recuperares o que aprendeste.</span>
+            <span class="card-foot">20 PERGUNTAS <span>→</span></span>
+          </button>
+          <button class="feature-card" data-go="method">
+            <span class="feature-icon icon-clock">03</span><span class="card-arrow">↗</span>
+            <span class="feature-title">Métodos de estudo</span>
+            <span class="feature-desc">Estratégias de revisão com referências de investigação.</span>
+            <span class="card-foot">ESTRATÉGIAS <span>→</span></span>
+          </button>
+        </div>
+        <div class="bottom-grid">
+          <div class="progress-card">
+            <div class="section-heading compact"><div><p class="eyebrow">HISTÓRICO LOCAL</p><h2>Resultados dos quizzes</h2></div></div>
+            <div class="stats-row">
+              <div><strong id="quiz-total">0</strong><span>quizzes concluídos</span></div>
+              <div><strong id="best-score">—</strong><span>melhor resultado</span></div>
+              <div><strong id="average-score">—</strong><span>média</span></div>
+            </div>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+            <p class="progress-note">Cada tentativa fica guardada apenas neste dispositivo.</p>
+          </div>
+          <div class="summary-card">
+            <p class="eyebrow">FORMATO</p>
+            <h2>20 perguntas por tentativa</h2>
+            <p>As perguntas são selecionadas aleatoriamente do banco. No fim, são apresentados a nota e o feedback.</p>
+            <span class="summary-meta">206 PERGUNTAS · 6 TÓPICOS</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="study-view" class="view hidden">
+        <div class="page-intro">
+          <p class="eyebrow">MATÉRIA</p><h1>Matéria</h1>
+          <p>Consulta os resumos e exemplos organizados por tópico.</p>
+        </div>
+        <div id="topic-list" class="topic-list"></div>
+        <div id="topic-detail" class="topic-detail hidden"></div>
+      </section>
+
+      <section id="quiz-view" class="view hidden">
+        <div class="page-intro quiz-intro">
+          <p class="eyebrow">QUIZZ</p><h1>Questionário</h1>
+          <p>Uma tentativa tem 20 perguntas, sorteadas sem repetição de um banco de <span id="quiz-bank-size"></span>. As opções mudam de ordem em cada tentativa.</p>
+        </div>
+        <div id="quiz-start" class="quiz-start">
+          <div class="quiz-start-icon">20</div>
+          <div><h2>20 perguntas aleatórias</h2><p>O questionário apresenta a nota e a explicação de cada resposta no final.</p></div>
+          <button id="start-quiz" class="button button-dark">Começar quizz <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="quiz-area" class="hidden"></div>
+      </section>
+
+      <section id="method-view" class="view hidden">
+        <div class="page-intro">
+          <p class="eyebrow">MÉTODOS DE ESTUDO</p><h1>Estratégias de revisão</h1>
+          <p>Práticas de estudo apoiadas por investigação e aplicadas à programação.</p>
+        </div>
+        <div class="method-list">
+          <article class="method-card"><span class="method-number">01</span><div><h2>Recorda antes de rever</h2><p>Fecha os apontamentos e tenta explicar uma ideia, escrever uma função ou resolver um exemplo de memória. Depois confirma o que falhou. Este esforço de recuperação ajuda a consolidar a aprendizagem mais do que apenas reler.</p><span class="method-tag">PRÁTICA DE RECUPERAÇÃO</span></div></article>
+          <article class="method-card"><span class="method-number">02</span><div><h2>Distribui as sessões</h2><p>Em vez de concentrar tudo na véspera, regressa aos temas em sessões curtas ao longo de vários dias. Por exemplo: hoje, daqui a dois dias e novamente na semana seguinte. Usa o quizz para decidir o que merece mais uma revisão.</p><span class="method-tag">PRÁTICA ESPAÇADA</span></div></article>
+          <article class="method-card"><span class="method-number">03</span><div><h2>Intercala os temas</h2><p>Depois de entenderes cada assunto, alterna entre tipos de problemas — por exemplo, distinguir pesquisa binária de ordenação ou escolher entre recursão e iteração. A alternância ajuda a reconhecer qual estratégia aplicar.</p><span class="method-tag">PRÁTICA INTERCALADA</span></div></article>
+          <article class="method-card"><span class="method-number">04</span><div><h2>Explica o porquê</h2><p>Não fiques apenas com “a resposta é esta”. Explica por que funciona, que condição a torna válida e que caso limite poderia falhar. Em programação, executa pequenos exemplos à mão e prevê o resultado antes de correr o código.</p><span class="method-tag">ELABORAÇÃO</span></div></article>
+        </div>
+        <div class="routine-card"><p class="eyebrow">UMA ROTINA POSSÍVEL · 25 MIN</p><div class="routine-steps"><span><b>05 min</b> Recorda o tema anterior</span><span><b>12 min</b> Estuda um conceito</span><span><b>08 min</b> Resolve questões variadas</span></div><p class="routine-foot">Ajusta a duração ao teu ritmo. O mais importante é voltar ao conteúdo em dias diferentes.</p></div>
+        <div class="sources">
+          <p class="eyebrow">PARA SABER MAIS</p>
+          <h2>Leituras e investigação</h2>
+          <ul>
+            <li>Weinstein, Y. & Smith, M. — <a href="https://www.learningscientists.org/blog/2016/6/23-1" target="_blank" rel="noreferrer">Retrieval Practice</a>, The Learning Scientists.</li>
+            <li>Weinstein, Y. & Smith, M. — <a href="https://www.learningscientists.org/blog/2016/7/21-1" target="_blank" rel="noreferrer">Spaced Practice</a>, The Learning Scientists.</li>
+            <li>Weinstein, Y. & Smith, M. — <a href="https://www.learningscientists.org/blog/2016/8/11-1" target="_blank" rel="noreferrer">Interleaving</a>, The Learning Scientists.</li>
+            <li>Dunlosky, J. et al. (2013). <a href="https://doi.org/10.1111/j.1539-6053.2013.01001.x" target="_blank" rel="noreferrer">Improving Students’ Learning With Effective Learning Techniques</a>. <i>Psychological Science in the Public Interest</i>, 14(1), 4–58.</li>
+            <li>Roediger, H. L. & Karpicke, J. D. (2006). <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noreferrer">Test-Enhanced Learning</a>. <i>Psychological Science</i>, 17(3), 249–255.</li>
+          </ul>
+          <p class="source-note">As sugestões são estratégias, não uma receita universal. Combina-as com descanso e adapta-as ao que estás a aprender.</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span>FUNDAMENTOS DE PROGRAMAÇÃO · PYTHON</span><span>MATERIAL DE REVISÃO</span></footer>
+    </main>
+  </div>
+</body>
+</html>
