@@ -23,6 +23,7 @@
         <button class="nav-link" data-view="study"><span class="nav-icon">▤</span> Matéria</button>
         <button class="nav-link" data-view="practice"><span class="nav-icon">⌨</span> Prática</button>
         <button class="nav-link" data-view="quiz"><span class="nav-icon">□</span> Quizz</button>
+        <button class="nav-link" data-view="video"><span class="nav-icon">▶</span> Vídeo</button>
         <button class="nav-link" data-view="method"><span class="nav-icon">≡</span> Métodos</button>
       </nav>
     </aside>
@@ -65,6 +66,12 @@
             <span class="feature-title">Quizz</span>
             <span class="feature-desc">20 perguntas aleatórias para recuperares o que aprendeste.</span>
             <span class="card-foot">20 PERGUNTAS <span>→</span></span>
+          </button>
+          <button class="feature-card" data-go="video">
+            <span class="feature-icon icon-video">▶</span><span class="card-arrow">↗</span>
+            <span class="feature-title">Ver videoaula</span>
+            <span class="feature-desc">Resumo visual dos seis temas, com conceitos-chave e exemplos.</span>
+            <span class="card-foot">6 CAPÍTULOS <span>→</span></span>
           </button>
           <button class="feature-card" data-go="method">
             <span class="feature-icon icon-clock">03</span><span class="card-arrow">↗</span>
@@ -126,6 +133,32 @@
           <button id="start-quiz" class="button button-dark">Começar quizz <span aria-hidden="true">→</span></button>
         </div>
         <div id="quiz-area" class="hidden"></div>
+      </section>
+
+      <section id="video-view" class="view hidden">
+        <div class="page-intro">
+          <p class="eyebrow">VIDEOAULA · PYTHON</p><h1>Fundamentos de programação</h1>
+          <p>Resumo visual dos seis temas, com exemplos e conceitos-chave apresentados no ecrã.</p>
+        </div>
+        <div class="video-frame">
+          <video class="lesson-video" controls playsinline preload="metadata" aria-label="Videoaula de Fundamentos de Programação em Python">
+            <source src="videoaula-fundamentos-python.webm" type="video/webm">
+            O teu navegador não suporta a reprodução deste vídeo.
+          </video>
+        </div>
+        <div class="video-details">
+          <div class="section-heading compact"><div><p class="eyebrow">CAPÍTULOS E TRANSCRIÇÃO</p><h2>Matéria abordada</h2></div></div>
+          <ol class="video-chapters">
+            <li><span>01</span><div><h3>Ficheiros, I/O e exceções</h3><p>Modos de abertura, leitura linha a linha, escrita com <code>with</code> e tratamento específico de erros.</p></div></li>
+            <li><span>02</span><div><h3>Dicionários</h3><p>Associações chave-valor, consulta com <code>get</code>, iteração de pares e contagem de frequências.</p></div></li>
+            <li><span>03</span><div><h3>Conjuntos e comprehensions</h3><p>Elementos únicos, pertença, operações de conjuntos e construção com compreensão.</p></div></li>
+            <li><span>04</span><div><h3>Pesquisa e ordenação</h3><p>Pesquisa sequencial e binária, pré-condição de ordenação, custos e funções <code>sorted</code> e <code>sort</code>.</p></div></li>
+            <li><span>05</span><div><h3>Recursão</h3><p>Caso-base, redução do problema, pilha de chamadas e memoização.</p></div></li>
+            <li><span>06</span><div><h3>Map, filter e reduce</h3><p>Transformação, seleção e combinação de elementos, incluindo o comportamento preguiçoso dos iteradores.</p></div></li>
+          </ol>
+          <a class="video-download" href="videoaula-fundamentos-python.webm" download>Descarregar videoaula <span aria-hidden="true">↓</span></a>
+          <a class="video-slides-link" href="videoaula-slides.html" target="_blank" rel="noreferrer">Abrir apresentação interativa <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section id="method-view" class="view hidden">

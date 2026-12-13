@@ -79,7 +79,7 @@ const lessons = [
 ];
 
 const $ = (selector) => document.querySelector(selector);
-const views = ["home", "study", "practice", "quiz", "method"];
+const views = ["home", "study", "practice", "quiz", "video", "method"];
 const bank = window.QUESTION_BANK;
 let currentQuiz = [];
 let currentIndex = 0;
