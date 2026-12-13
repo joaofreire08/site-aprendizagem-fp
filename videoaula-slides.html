@@ -9,46 +9,45 @@
     * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; }
     body { display: grid; place-items: center; background: #202822; color: var(--ink); font-family: var(--sans); }
-    .deck { position: relative; width: min(100vw, 1280px); height: min(100vh, 720px); min-height: 600px; overflow: hidden; padding: 42px 58px 30px; background: var(--paper); }
+    .deck { position: relative; width: min(100vw, 1280px); height: min(100vh, 720px); min-height: 620px; overflow: hidden; padding: 25px 48px 28px; background: var(--paper); }
     .deck::before { content: ""; position: absolute; top: 0; right: 0; width: 38%; height: 8px; background: linear-gradient(90deg, var(--orange), #e5b68f 55%, var(--green)); }
     .topline, .bottomline { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 11px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
-    .topline { margin-bottom: 42px; }
+    .topline { margin-bottom: 15px; }
     .stamp { display: flex; align-items: center; gap: 9px; }
     .stamp-mark { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: #e9eee8; color: var(--green); font-size: 10px; }
-    .slide { min-height: 492px; animation: enter .32s ease-out both; }
-    .eyebrow { margin: 0 0 14px; color: var(--orange); font: 11px var(--mono); letter-spacing: 1.6px; text-transform: uppercase; }
-    h1 { max-width: 1050px; margin: 0 0 18px; font-size: clamp(42px, 5vw, 66px); line-height: 1.04; letter-spacing: -2px; font-weight: 650; }
-    .lead { max-width: 950px; margin: 0; color: var(--muted); font-size: 20px; line-height: 1.5; }
-    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
-    .panel { min-height: 214px; padding: 19px 21px; border: 1px solid #deddd6; border-radius: 8px; background: #fff; }
-    .panel h2 { margin: 0 0 13px; color: #424a43; font-size: 14px; letter-spacing: .3px; }
-    .panel p { margin: 0; color: #626960; font-size: 16px; line-height: 1.65; }
-    .panel ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .panel li { display: grid; grid-template-columns: 14px 1fr; gap: 9px; color: #626960; font-size: 15px; line-height: 1.45; }
+    .slide { height: 565px; animation: enter .32s ease-out both; }
+    .eyebrow { margin: 0 0 8px; color: var(--orange); font: 11px var(--mono); letter-spacing: 1.6px; text-transform: uppercase; }
+    h1 { max-width: 1100px; margin: 0 0 10px; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; letter-spacing: -1.2px; font-weight: 650; }
+    .lead { max-width: 1120px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.45; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 17px; }
+    .panel { min-height: 205px; padding: 17px 19px; border: 1px solid #deddd6; border-radius: 8px; background: #fff; }
+    .panel h2 { margin: 0 0 11px; color: #424a43; font-size: 13px; letter-spacing: .3px; }
+    .panel ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .panel li { display: grid; grid-template-columns: 14px 1fr; gap: 9px; color: #626960; font-size: 14px; line-height: 1.45; }
     .panel li::before { content: "•"; color: var(--orange); font-weight: 700; }
     .code-panel { border-color: #29342d; background: #26312a; color: #f2f1e9; }
     .code-panel h2 { color: #d7ddcf; }
-    .code-panel pre { margin: 0; white-space: pre-wrap; color: #f4e3c7; font: 17px/1.65 var(--mono); }
-    .intro { display: flex; min-height: 492px; flex-direction: column; justify-content: center; padding-bottom: 24px; }
-    .intro h1 { max-width: 880px; font-size: 76px; }
-    .intro .lead { max-width: 760px; font-size: 23px; }
-    .intro-tags { display: flex; gap: 10px; margin-top: 30px; }
-    .intro-tags span { padding: 9px 13px; border: 1px solid #dcd9cf; border-radius: 20px; background: #fff; color: #5f6b61; font: 12px var(--mono); }
-    .bottomline { position: absolute; right: 58px; bottom: 23px; left: 58px; }
+    .code-panel pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #f4e3c7; font: 15px/1.55 var(--mono); }
+    .explanation { margin-top: 13px; padding: 13px 17px; border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0; background: #fff; }
+    .explanation h2 { margin: 0 0 5px; color: var(--orange); font: 10px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+    .explanation p { margin: 0; color: #4e554f; font-size: 14px; line-height: 1.5; }
+    .intro { height: 565px; display: flex; flex-direction: column; justify-content: center; padding: 0 5px 25px; }
+    .intro h1 { max-width: 1000px; font-size: 66px; }
+    .intro .lead { max-width: 880px; font-size: 21px; }
+    .bottomline { position: absolute; right: 48px; bottom: 18px; left: 48px; }
     .progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: #e9e5db; }
     .progress span { display: block; height: 100%; background: var(--green); transition: width .3s ease; }
-    .advance { position: absolute; right: 58px; bottom: 53px; padding: 10px 15px; border: 0; border-radius: 4px; background: #627c68; color: #fff; font: 12px var(--sans); }
+    .advance { position: absolute; right: 48px; bottom: 45px; padding: 9px 14px; border: 0; border-radius: 4px; background: #627c68; color: #fff; font: 12px var(--sans); }
     .advance:focus-visible { outline: 3px solid #b96845; outline-offset: 3px; }
     @keyframes enter { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 760px) {
-      .deck { min-height: 640px; padding: 28px 25px 24px; }
-      .topline { margin-bottom: 24px; }
-      .slide { min-height: 530px; }
-      .columns { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
-      .panel { min-height: 160px; }
-      .panel p, .panel li { font-size: 13px; }
+      .deck { min-height: 100vh; height: auto; overflow: auto; padding: 24px 25px 60px; }
+      .topline { margin-bottom: 22px; }
+      .slide, .intro { height: auto; min-height: 530px; }
+      .columns { grid-template-columns: 1fr; gap: 10px; margin-top: 17px; }
+      .panel { min-height: 145px; }
+      .panel li, .explanation p { font-size: 13px; }
       .panel pre { font-size: 13px; }
-      .intro { min-height: 530px; }
       .intro h1 { font-size: 48px; }
       .bottomline { right: 25px; left: 25px; }
       .advance { right: 25px; }
@@ -65,94 +64,392 @@
     <div class="progress"><span id="progress"></span></div>
   </main>
   <script>
+    const makeChapter = (chapter, items) => items.map((item) => ({ ...item, chapter }));
     const slides = [
       {
-        chapter: "Abertura",
-        title: "Fundamentos de programação",
-        lead: "Um guia visual de seis áreas centrais do programa de Python.",
-        leftTitle: "NO PERCURSO",
-        leftItems: ["Ficheiros e exceções", "Dicionários e conjuntos", "Pesquisa e ordenação", "Recursão e programação funcional"],
-        codeTitle: "IDEIA CENTRAL",
-        code: "dados → estrutura\n      → algoritmo\n      → resultado verificável"
+        chapter: "Introdução",
+        title: "Fundamentos de programação em Python",
+        lead: "Aula aprofundada: seis temas, exemplos executáveis, análise de erros e escolhas de algoritmo.",
+        leftTitle: "O QUE VAMOS APRENDER",
+        leftItems: ["Ler, escrever e proteger ficheiros", "Modelar associações e coleções únicas", "Pesquisar e ordenar com custos conhecidos", "Construir soluções recursivas e funcionais"],
+        codeTitle: "UM BOM PROCESSO",
+        code: "entender os dados\n→ escolher a estrutura\n→ definir o algoritmo\n→ testar casos-limite",
+        explanation: "Cada capítulo parte do problema, explica a ideia, percorre código e destaca erros frequentes. A aula foi pensada para poderes pausar, ler os exemplos e acompanhar as decisões sem depender de frases motivacionais."
       },
-      {
-        chapter: "Ficheiros e exceções",
-        title: "Ficheiros, I/O e exceções",
-        lead: "Abre os dados num contexto seguro, escolhe o modo adequado e trata as falhas previsíveis.",
-        leftTitle: "MODOS E LEITURA",
-        leftItems: ["r lê; w escreve e trunca", "a acrescenta; x cria sem substituir", "Percorre ficheiros grandes linha a linha"],
-        codeTitle: "CONTEXTO E TRATAMENTO",
-        code: "try:\n    with open(path, 'r', encoding='utf-8') as f:\n        for linha in f:\n            processa(linha)\nexcept FileNotFoundError:\n    print('Ficheiro não encontrado')"
-      },
-      {
-        chapter: "Dicionários",
-        title: "Dicionários",
-        lead: "Representam associações entre chaves únicas e valores; a consulta direta exige uma chave existente.",
-        leftTitle: "ACESSO E ITERAÇÃO",
-        leftItems: ["d[chave] consulta ou atualiza", "d.get(chave, valor) trata chaves ausentes", "items() percorre pares chave-valor", "As chaves têm de ser hashable"],
-        codeTitle: "CONTAR OCORRÊNCIAS",
-        code: "contagens = {}\nfor palavra in palavras:\n    contagens[palavra] = \\\n        contagens.get(palavra, 0) + 1"
-      },
-      {
-        chapter: "Conjuntos",
-        title: "Conjuntos e comprehensions",
-        lead: "Um set guarda elementos únicos e facilita testes de pertença e operações entre coleções.",
-        leftTitle: "OPERAÇÕES",
-        leftItems: ["A | B: união; A & B: interseção", "A - B: diferença; A ^ B: diferença simétrica", "discard não falha se o elemento faltar", "Elementos precisam de ser hashable"],
-        codeTitle: "FILTRAR E TRANSFORMAR",
-        code: "pares = {n*n for n in valores\n         if n % 2 == 0}"
-      },
-      {
-        chapter: "Pesquisa e ordenação",
-        title: "Pesquisa e ordenação",
-        lead: "A escolha depende das propriedades dos dados e da complexidade que o problema permite.",
-        leftTitle: "PESQUISAR",
-        leftItems: ["Sequencial: O(n), não exige ordenação", "Binária: O(log n), exige dados ordenados", "Descarta metade do intervalo a cada passo"],
-        codeTitle: "ORDENAR EM PYTHON",
-        code: "ordenada = sorted(valores, key=len)\nvalores.sort(reverse=True)\n# sorted cria outra lista;\n# sort altera a lista e devolve None"
-      },
-      {
-        chapter: "Recursão",
-        title: "Recursão",
-        lead: "Uma função resolve o problema usando versões menores de si própria até atingir uma condição de paragem.",
-        leftTitle: "DUAS PEÇAS OBRIGATÓRIAS",
-        leftItems: ["Caso-base: resultado sem nova chamada", "Passo recursivo: reduz o problema", "Cada chamada ocupa espaço na pilha", "Memoização evita repetir subproblemas"],
-        codeTitle: "FATORIAL",
-        code: "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)"
-      },
-      {
-        chapter: "Programação funcional",
-        title: "Map, filter e reduce",
-        lead: "Aplicam funções a iteráveis para transformar, selecionar ou combinar os seus elementos.",
-        leftTitle: "TRÊS OPERAÇÕES",
-        leftItems: ["map transforma cada elemento", "filter mantém os que passam um predicado", "reduce combina valores num acumulador", "Em Python 3, map e filter são iteradores"],
-        codeTitle: "COMPOSIÇÃO",
-        code: "pares = filter(lambda n: n % 2 == 0, nums)\nquadrados = map(lambda n: n*n, pares)\nresultado = list(quadrados)"
-      },
+      ...makeChapter("01 · Ficheiros e exceções", [
+        {
+          title: "Porque usamos ficheiros",
+          lead: "A memória de um programa desaparece quando termina; um ficheiro guarda dados para execuções futuras ou permite importar informação externa.",
+          leftTitle: "MODELO MENTAL",
+          leftItems: ["Um caminho identifica onde estão os dados", "open cria um fluxo para ler ou escrever", "O cursor marca a posição atual no fluxo"],
+          codeTitle: "ABRIR PARA LEITURA",
+          code: "ficheiro = open(\n    'notas.txt',\n    'r',\n    encoding='utf-8'\n)\nconteudo = ficheiro.read()\nficheiro.close()",
+          explanation: "O valor devolvido por open é um objeto de ficheiro, não o conteúdo em si. Ler move o cursor; uma segunda chamada a read começa onde a primeira terminou. É importante fechar o fluxo para libertar recursos e garantir que as alterações são concluídas."
+        },
+        {
+          title: "Usar with para fechar sempre",
+          lead: "Um gestor de contexto associa a abertura e o fecho do recurso, mesmo que o bloco termine por causa de uma exceção.",
+          leftTitle: "PORQUE É MAIS SEGURO",
+          leftItems: ["Evita esquecer close()", "Fecha o ficheiro em caminhos de erro", "Mantém o âmbito do recurso evidente"],
+          codeTitle: "PADRÃO RECOMENDADO",
+          code: "with open(\n    'notas.txt',\n    'r',\n    encoding='utf-8'\n) as ficheiro:\n    conteudo = ficheiro.read()\n\n# Aqui o ficheiro já está fechado",
+          explanation: "Com open usado manualmente, um erro entre a leitura e close pode deixar o ficheiro aberto. O bloco with delega a limpeza ao protocolo de contexto do objeto. Usa este padrão tanto para leitura como para escrita."
+        },
+        {
+          title: "Escolher o modo sem perder dados",
+          lead: "Os modos controlam se o ficheiro é lido, criado, substituído ou ampliado. A diferença entre w e a é especialmente importante.",
+          leftTitle: "MODOS DE TEXTO",
+          leftItems: ["r: ler; falha se o caminho não existir", "w: criar ou truncar o ficheiro existente", "a: acrescentar no fim; x: criar sem substituir"],
+          codeTitle: "ACRESCENTAR UM REGISTO",
+          code: "with open('log.txt', 'a',\n          encoding='utf-8') as f:\n    f.write('execução concluída\\n')\n\n# w apagaria o conteúdo anterior\n# x falharia se log.txt já existisse",
+          explanation: "O modo w não significa apenas «escrever»: ao abrir um ficheiro já existente, remove o conteúdo antigo. Para registos, a costuma ser o que se pretende. O modo x é útil quando substituir um ficheiro existente seria um erro."
+        },
+        {
+          title: "Texto, bytes e codificação",
+          lead: "Ficheiros de texto descodificam bytes em caracteres. Ficheiros binários devolvem bytes e não aplicam uma codificação textual.",
+          leftTitle: "QUANDO USAR CADA UM",
+          leftItems: ["Texto: especifica encoding='utf-8'", "Bytes: acrescenta b ao modo, como rb", "Codificação errada pode corromper a leitura"],
+          codeTitle: "LEITURA BINÁRIA",
+          code: "with open('imagem.png', 'rb') as f:\n    cabecalho = f.read(8)\n\nprint(cabecalho)  # objeto bytes\n\nwith open('dados.txt', 'r',\n          encoding='utf-8') as f:\n    texto = f.read()",
+          explanation: "UTF-8 é uma escolha comum para texto porque representa caracteres de muitas línguas. Imagens, áudio e outros formatos binários não devem ser interpretados como texto. O b muda o tipo de dados lido ou escrito de str para bytes."
+        },
+        {
+          title: "Ler tudo, uma linha ou um fluxo",
+          lead: "O método de leitura determina memória usada e a forma como o cursor avança.",
+          leftTitle: "TRÊS OPÇÕES",
+          leftItems: ["read(): consome o conteúdo restante", "readline(): consome a próxima linha", "for linha in f: percorre o fluxo incrementalmente"],
+          codeTitle: "PROCESSAR FICHEIRO GRANDE",
+          code: "with open('registos.txt',\n          encoding='utf-8') as f:\n    for linha in f:\n        linha = linha.rstrip('\\n')\n        processar(linha)",
+          explanation: "read() é conveniente para ficheiros pequenos, mas cria uma string com todo o conteúdo. Iterar o objeto ficheiro mantém apenas a linha atual em memória, sendo mais adequado para ficheiros grandes. rstrip('\\n') remove a quebra final sem apagar outros espaços."
+        },
+        {
+          title: "Escrever e validar argumentos",
+          lead: "write escreve uma string e devolve quantos caracteres foram escritos; não acrescenta automaticamente uma quebra de linha.",
+          leftTitle: "DETALHES IMPORTANTES",
+          leftItems: ["Inclui '\\n' se cada registo ocupar uma linha", "sys.argv contém argumentos como strings", "Converte e valida argumentos antes de usar"],
+          codeTitle: "ARGUMENTO DA LINHA DE COMANDOS",
+          code: "import sys\n\nif len(sys.argv) != 2:\n    raise SystemExit('uso: programa.py CAMINHO')\n\ncaminho = sys.argv[1]\nwith open(caminho, 'w',\n          encoding='utf-8') as f:\n    f.write('resultado\\n')",
+          explanation: "O primeiro elemento de sys.argv é normalmente o nome do programa; os restantes são argumentos fornecidos pelo utilizador. Como todos chegam como texto, converte números com int ou float e trata valores inválidos em vez de assumir que a entrada é correta."
+        },
+        {
+          title: "Tratar a falha certa",
+          lead: "Uma exceção representa uma operação que não pôde terminar normalmente. Captura falhas previsíveis de forma específica.",
+          leftTitle: "BOAS PRÁTICAS",
+          leftItems: ["FileNotFoundError: caminho ausente", "PermissionError: falta de permissão", "Não escondas qualquer erro com except genérico"],
+          codeTitle: "TRATAMENTO ESPECÍFICO",
+          code: "try:\n    with open(caminho,\n              encoding='utf-8') as f:\n        texto = f.read()\nexcept FileNotFoundError:\n    print('O ficheiro não existe')\nexcept PermissionError:\n    print('Sem permissão de leitura')",
+          explanation: "Um try pequeno torna claro qual operação pode falhar. Tratar FileNotFoundError permite uma mensagem útil; capturar todas as exceções e continuar pode esconder erros de programação. assert serve para pressupostos internos, não substitui validação de dados externos."
+        }
+      ]),
+      ...makeChapter("02 · Dicionários", [
+        {
+          title: "Dicionários: associar em vez de numerar",
+          lead: "Uma lista identifica valores pela posição. Um dicionário identifica cada valor por uma chave escolhida pelo problema.",
+          leftTitle: "ESTRUTURA",
+          leftItems: ["Cada chave identifica no máximo um valor", "O dicionário é mutável", "A ordem de inserção é preservada nas versões atuais de Python"],
+          codeTitle: "REGISTO DE UMA PESSOA",
+          code: "aluno = {\n    'nome': 'Ana',\n    'ano': 1,\n    'nota': 16.5\n}\n\nprint(aluno['nome'])  # Ana",
+          explanation: "A associação entre 'nome' e 'Ana' é mais explícita do que lembrar que o nome está no índice zero. Dicionários são adequados a registos, configurações, índices e contagens, onde cada item tem um identificador significativo."
+        },
+        {
+          title: "Consultar, alterar e testar chaves",
+          lead: "A consulta direta é concisa, mas exige que a chave exista. get fornece uma alternativa quando a ausência é normal.",
+          leftTitle: "ESCOLHER A OPERAÇÃO",
+          leftItems: ["d[chave]: consulta ou atualiza", "chave in d: testa a presença da chave", "get devolve um valor por omissão"],
+          codeTitle: "DUAS FORMAS DE CONSULTA",
+          code: "notas = {'Ana': 16}\n\nana = notas['Ana']\nrui = notas.get('Rui', 0)\n\nif 'Rui' in notas:\n    print(notas['Rui'])",
+          explanation: "Uma chave ausente numa consulta com parênteses retos provoca KeyError. Usa get quando queres obter um valor por omissão sem alterar o dicionário. O operador in aplicado a um dicionário testa as chaves, não os valores."
+        },
+        {
+          title: "Construir uma tabela de frequências",
+          lead: "Uma contagem associa cada elemento ao número de vezes que já apareceu.",
+          leftTitle: "PASSOS DO ALGORITMO",
+          leftItems: ["Começa com um dicionário vazio", "Lê cada palavra uma vez", "Soma um à contagem atual ou a zero"],
+          codeTitle: "CONTAR PALAVRAS",
+          code: "palavras = ['sol', 'lua', 'sol']\ncontagens = {}\n\nfor palavra in palavras:\n    contagens[palavra] = (\n        contagens.get(palavra, 0) + 1\n    )\n\n# {'sol': 2, 'lua': 1}",
+          explanation: "No primeiro 'sol', get devolve zero e guardamos um. Na segunda ocorrência, devolve um e guardamos dois. O padrão evita um teste separado para saber se a chave já existe e é uma aplicação frequente de dicionários."
+        },
+        {
+          title: "Percorrer e atualizar associações",
+          lead: "Iterar diretamente num dicionário percorre as chaves. Usa items quando precisas da chave e do respetivo valor em conjunto.",
+          leftTitle: "VISTAS DO DICIONÁRIO",
+          leftItems: ["keys(): chaves", "values(): valores", "items(): pares; update incorpora associações"],
+          codeTitle: "PERCORRER PARES",
+          code: "precos = {'pão': 1.2, 'leite': 0.9}\n\nfor produto, preco in precos.items():\n    print(produto, preco)\n\nprecos.update({'leite': 1.0})",
+          explanation: "As vistas keys, values e items refletem o conteúdo do dicionário e são iteráveis. update acrescenta pares novos e substitui o valor de uma chave já existente. Evita alterar a estrutura durante uma iteração sobre as mesmas chaves."
+        },
+        {
+          title: "Chaves têm de ser hashable",
+          lead: "Um dicionário encontra chaves através do seu hash. Uma chave não pode mudar de identidade enquanto está a ser usada.",
+          leftTitle: "PODE SER CHAVE",
+          leftItems: ["Strings e números", "Tuplos cujos elementos também são hashable", "Não pode: lista ou set mutável"],
+          codeTitle: "TUPLO VÁLIDO, LISTA INVÁLIDA",
+          code: "coordenadas = {\n    (38.7, -9.1): 'Lisboa'\n}\n\n# coordenadas[[38.7, -9.1]]\n# TypeError: list não é hashable",
+          explanation: "Hashabilidade permite localizar uma chave de forma eficiente. Listas podem mudar depois de inseridas, por isso não servem como chaves. Um tuplo é válido apenas se todos os seus elementos também forem hashable; um tuplo com uma lista dentro continua inválido."
+        },
+        {
+          title: "Dict comprehensions",
+          lead: "Uma compreensão constrói associações a partir de um iterável, opcionalmente filtrando elementos.",
+          leftTitle: "FORMA GERAL",
+          leftItems: ["{chave: valor for elemento in iterável}", "Acrescenta if condição para filtrar", "Chaves repetidas ficam com o último valor produzido"],
+          codeTitle: "INVERTER UM MAPEAMENTO",
+          code: "codigos = {'PT': 'Portugal',\n           'ES': 'Espanha'}\n\nnomes_por_codigo = {\n    codigo: nome.upper()\n    for codigo, nome in codigos.items()\n}",
+          explanation: "A expressão antes de for calcula a chave e o valor de cada par. A condição if, quando existe, decide se o elemento entra. Uma compreensão é adequada quando a transformação cabe numa expressão clara; para lógica extensa, usa um ciclo."
+        }
+      ]),
+      ...makeChapter("03 · Conjuntos e comprehensions", [
+        {
+          title: "Conjuntos guardam elementos únicos",
+          lead: "Um set representa pertença, não posições. Inserir um elemento que já existe não cria uma cópia.",
+          leftTitle: "PROPRIEDADES",
+          leftItems: ["Sem índices ou posições estáveis", "Elementos únicos e hashable", "Útil para remover duplicados"],
+          codeTitle: "CONSTRUIR UM CONJUNTO",
+          code: "valores = [2, 1, 2, 3, 1]\nunicos = set(valores)\n\nprint(unicos)  # {1, 2, 3}\n\nvazio = set()  # não use {}",
+          explanation: "O conjunto elimina duplicados automaticamente. A sintaxe {} cria um dicionário vazio, por isso para obter um conjunto vazio usa set(). Como não há posições, não se pode pedir set[0]; a pergunta principal é se um elemento pertence ao conjunto."
+        },
+        {
+          title: "Operações de conjuntos",
+          lead: "As operações correspondem a perguntas sobre pertença comum e diferenças entre grupos.",
+          leftTitle: "SIGNIFICADO",
+          leftItems: ["A | B: está em A ou B", "A & B: está em ambos", "A - B: está em A, mas não em B"],
+          codeTitle: "EXEMPLO",
+          code: "A = {1, 2}\nB = {2, 3}\n\nuniao = A | B       # {1, 2, 3}\ncomuns = A & B      # {2}\nso_em_A = A - B     # {1}\nexclusivos = A ^ B  # {1, 3}",
+          explanation: "A diferença simétrica ^ contém os elementos que pertencem a exatamente um dos conjuntos. Ao contrário da união, não inclui o elemento 2 porque esse aparece em ambos. Estes operadores tornam expressivas comparações de categorias e grupos."
+        },
+        {
+          title: "Pertença, adição e remoção",
+          lead: "Testes de pertença são normalmente muito rápidos em conjuntos. Os métodos de remoção diferem no caso em que falta o elemento.",
+          leftTitle: "MÉTODOS",
+          leftItems: ["add acrescenta um elemento", "remove falha se o elemento faltar", "discard não falha se o elemento faltar"],
+          codeTitle: "ESCOLHER A REMOÇÃO",
+          code: "ativos = {'ana', 'rui'}\n\nativos.add('ines')\nativos.discard('joao')\n\nif 'rui' in ativos:\n    ativos.remove('rui')",
+          explanation: "Usa remove quando a ausência indicaria um erro que deve ser detetado. Usa discard quando é aceitável que o elemento não esteja presente. Um frozenset oferece operações semelhantes, mas é imutável e pode ser usado como chave se todos os elementos forem hashable."
+        },
+        {
+          title: "Set comprehensions",
+          lead: "Uma compreensão de conjunto filtra e transforma valores, mantendo apenas os resultados distintos.",
+          leftTitle: "LEITURA DA EXPRESSÃO",
+          leftItems: ["A expressão calcula o elemento novo", "for percorre os valores de entrada", "if é opcional e filtra"],
+          codeTitle: "QUADRADOS PARES",
+          code: "valores = [1, 2, 2, 3, 4, 4]\n\nquadrados = {\n    n * n\n    for n in valores\n    if n % 2 == 0\n}\n\n# {4, 16}",
+          explanation: "Primeiro a condição seleciona os números pares: 2, 2 e 4. Depois cada número é elevado ao quadrado. Como o resultado é um conjunto, os dois quadrados 4 ficam representados uma única vez."
+        },
+        {
+          title: "Aplicação: comparar inscrições",
+          lead: "Conjuntos ajudam a responder perguntas sobre listas de participantes sem percorrer manualmente cada combinação.",
+          leftTitle: "PERGUNTAS DO PROBLEMA",
+          leftItems: ["Quem está nas duas atividades?", "Quem escolheu apenas Python?", "Quem escolheu exatamente uma?"],
+          codeTitle: "RESPOSTAS COM OPERADORES",
+          code: "python = {'Ana', 'Rui', 'Ines'}\nrobotica = {'Rui', 'Joao'}\n\nambas = python & robotica\nso_python = python - robotica\numa_atividade = python ^ robotica",
+          explanation: "A interseção encontra participantes comuns; a diferença isola inscrições de um dos grupos; a diferença simétrica encontra quem aparece num só. Se a ordem dos resultados importar, ordena os elementos antes de os apresentar: conjuntos não são sequências."
+        }
+      ]),
+      ...makeChapter("04 · Pesquisa e ordenação", [
+        {
+          title: "Escolher a pesquisa pelo estado dos dados",
+          lead: "A pesquisa sequencial funciona em qualquer sequência. A pesquisa binária poupa comparações, mas exige dados ordenados.",
+          leftTitle: "COMPARAR CUSTOS",
+          leftItems: ["Sequencial: até n comparações, O(n)", "Binária: cerca de log₂(n), O(log n)", "Ordenar antes também tem um custo"],
+          codeTitle: "DECISÃO",
+          code: "dados = [8, 3, 5]\n# Pesquisa sequencial\n\ndados_ordenados = sorted(dados)\n# Pesquisa binária é possível",
+          explanation: "Para uma lista curta ou não ordenada, a simplicidade da pesquisa sequencial pode ser a melhor escolha. Para muitos pedidos sobre os mesmos dados ordenados, a pesquisa binária pode compensar o custo inicial de ordenar."
+        },
+        {
+          title: "Pesquisa sequencial passo a passo",
+          lead: "Percorre os elementos desde o início até encontrar o alvo ou chegar ao fim.",
+          leftTitle: "COMPORTAMENTO",
+          leftItems: ["Para cedo quando encontra o valor", "Devolve a posição ou um marcador de ausência", "Não precisa de ordenar os dados"],
+          codeTitle: "IMPLEMENTAÇÃO SIMPLES",
+          code: "def procurar(valores, alvo):\n    for indice, valor in enumerate(valores):\n        if valor == alvo:\n            return indice\n    return -1\n\nprocurar([8, 3, 5], 3)  # 1",
+          explanation: "No melhor caso, o alvo está logo no início e fazemos uma comparação. No pior caso, percorremos os n elementos. O retorno -1 distingue ausência de um índice válido; outra opção é devolver None, desde que a convenção seja consistente."
+        },
+        {
+          title: "Pesquisa binária: manter um intervalo",
+          lead: "Em dados ordenados, a comparação com o meio permite descartar metade dos candidatos em cada iteração.",
+          leftTitle: "INVARIANTE",
+          leftItems: ["O alvo, se existir, está entre esquerda e direita", "Cada passo reduz o intervalo", "Termina quando esquerda > direita"],
+          codeTitle: "ITERATIVA",
+          code: "def procurar_binaria(dados, alvo):\n    esquerda = 0\n    direita = len(dados) - 1\n    while esquerda <= direita:\n        meio = (esquerda + direita) // 2\n        if dados[meio] == alvo:\n            return meio\n        if dados[meio] < alvo:\n            esquerda = meio + 1\n        else:\n            direita = meio - 1\n    return -1",
+          explanation: "Se o valor do meio é pequeno demais, todos os índices até meio são descartados. Se é grande demais, descartam-se meio e tudo à direita. A ordenação é uma pré-condição lógica, não uma otimização opcional."
+        },
+        {
+          title: "Um erro típico da pesquisa binária",
+          lead: "A pesquisa só é correta quando o intervalo respeita a ordem usada nas comparações.",
+          leftTitle: "VERIFICAR ANTES",
+          leftItems: ["A sequência está ordenada?", "Os limites são inclusivos ou exclusivos?", "O intervalo diminui em todos os ramos?"],
+          codeTitle: "A ORDEM IMPORTA",
+          code: "dados = [12, 4, 9]\n# Binária não é válida aqui\n\ndados = sorted(dados)\n# Agora: [4, 9, 12]\n# procurar_binaria(dados, 9)",
+          explanation: "Numa sequência desordenada, o valor do meio não permite concluir de que lado está o alvo; descartá-lo pode eliminar a resposta. Testa também alvos no primeiro e último índice, valores ausentes e sequências vazias para apanhar erros nos limites."
+        },
+        {
+          title: "sorted e list.sort",
+          lead: "Python oferece duas formas comuns de ordenar. Escolhe consoante queiras preservar ou alterar a lista original.",
+          leftTitle: "DIFERENÇAS",
+          leftItems: ["sorted aceita qualquer iterável e devolve lista nova", "list.sort altera a lista existente", "sort devolve None; ambos aceitam key e reverse"],
+          codeTitle: "ORDENAR POR COMPRIMENTO",
+          code: "palavras = ['figo', 'uva', 'laranja']\n\nnova = sorted(palavras, key=len)\nprint(palavras)  # original intacta\n\npalavras.sort(reverse=True)\n# altera a lista; devolve None",
+          explanation: "Usa sorted quando precisas de manter a sequência original ou ordenar um iterável. Usa sort quando a lista pode ser modificada. key recebe uma função que calcula o critério de comparação, como len ou uma lambda."
+        },
+        {
+          title: "Estabilidade e chave de ordenação",
+          lead: "Uma chave transforma cada elemento num valor comparável. A ordenação estável mantém a ordem relativa dos empates.",
+          leftTitle: "EXEMPLOS DE CHAVE",
+          leftItems: ["key=len compara comprimentos", "key=lambda par: par[1] compara o segundo campo", "Empates mantêm a ordem anterior"],
+          codeTitle: "ORDENAR REGISTOS",
+          code: "alunos = [('Ana', 16),\n          ('Rui', 14),\n          ('Ines', 16)]\n\npor_nota = sorted(\n    alunos,\n    key=lambda aluno: aluno[1]\n)",
+          explanation: "Uma função key é chamada para obter o critério de cada elemento. Como a ordenação de Python é estável, Ana fica antes de Inês entre os alunos com a mesma nota, tal como na lista original. Para múltiplos critérios, a chave pode devolver um tuplo."
+        },
+        {
+          title: "Algoritmos de ordenação e complexidade",
+          lead: "Complexidade descreve como o trabalho cresce com o tamanho da entrada; também importa o pior caso e o espaço auxiliar.",
+          leftTitle: "COMPARAÇÃO",
+          leftItems: ["Bubble, insertion e selection: O(n²) geral", "Merge sort: O(n log n), usa memória auxiliar", "Quicksort: O(n log n) médio, O(n²) pior caso"],
+          codeTitle: "IDEIA DO INSERTION SORT",
+          code: "para cada posição i:\n    guardar o elemento atual\n    deslocar à direita os maiores\n    inserir na posição livre\n\n# Bom para listas pequenas\n# ou quase ordenadas",
+          explanation: "Insertion sort pode ser simples e eficiente em entradas pequenas ou quase ordenadas, apesar do pior caso quadrático. Merge sort divide, ordena e combina. Quicksort particiona em torno de um pivô e a qualidade dessas partições afeta o pior caso."
+        },
+        {
+          title: "Encontrar limites com bisect",
+          lead: "O módulo bisect localiza posições de inserção numa sequência já ordenada, mantendo a ordem sem procurar manualmente.",
+          leftTitle: "LEFT E RIGHT",
+          leftItems: ["bisect_left coloca antes de iguais", "bisect_right coloca depois de iguais", "A lista tem de permanecer ordenada"],
+          codeTitle: "POSIÇÃO DE INSERÇÃO",
+          code: "from bisect import bisect_left\n\nnotas = [10, 12, 12, 17]\npos = bisect_left(notas, 12)\n\nprint(pos)  # 1\nnotas.insert(pos, 12)",
+          explanation: "bisect_left devolve o primeiro lugar em que o valor pode ser inserido sem quebrar a ordem, antes dos valores iguais. A procura da posição é logarítmica; inserir numa lista Python ainda pode deslocar elementos e custar tempo linear."
+        }
+      ]),
+      ...makeChapter("05 · Recursão", [
+        {
+          title: "O que significa recursão",
+          lead: "Uma função recursiva resolve um caso simples e reduz casos maiores a versões menores do mesmo problema.",
+          leftTitle: "DUAS PEÇAS OBRIGATÓRIAS",
+          leftItems: ["Caso-base: responde sem nova chamada", "Passo recursivo: aproxima o caso-base", "Cada chamada deve fazer progresso"],
+          codeTitle: "FORMA GERAL",
+          code: "def resolver(problema):\n    if caso_simples(problema):\n        return resposta\n    problema_menor = reduzir(problema)\n    return combinar(\n        resolver(problema_menor)\n    )",
+          explanation: "A recursão não é apenas uma função a chamar-se. É uma decomposição: provar que o caso-base é correto e que cada passo transforma o problema num caso menor. Sem estas duas propriedades a função pode não terminar ou devolver um resultado errado."
+        },
+        {
+          title: "Fatorial e o caminho de regresso",
+          lead: "O fatorial é o produto de todos os inteiros positivos até n e ilustra uma redução direta.",
+          leftTitle: "SEQUÊNCIA DE CHAMADAS",
+          leftItems: ["factorial(3) pede 3 × factorial(2)", "A cadeia chega a factorial(0) = 1", "Os produtos são calculados ao regressar"],
+          codeTitle: "IMPLEMENTAÇÃO",
+          code: "def factorial(n):\n    if n < 0:\n        raise ValueError('n negativo')\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)",
+          explanation: "Para factorial(3), as chamadas descem até factorial(0). Essa chamada devolve 1; depois factorial(1) devolve 1, factorial(2) devolve 2 e factorial(3) devolve 6. O código verifica negativos porque esta definição só aceita inteiros não negativos."
+        },
+        {
+          title: "Pilha de chamadas e terminação",
+          lead: "Cada chamada suspensa guarda argumentos e ponto de regresso. A pilha cresce ao descer e esvazia ao regressar.",
+          leftTitle: "ANALISAR UMA FUNÇÃO",
+          leftItems: ["O caso-base é alcançável?", "A entrada fica sempre mais pequena?", "Quantos níveis de chamadas são criados?"],
+          codeTitle: "FALHA DE PROGRESSO",
+          code: "def contar(n):\n    if n == 0:\n        return 0\n    return contar(n)  # não diminui\n\n# As chamadas nunca chegam ao caso-base\n# Python acaba por lançar RecursionError",
+          explanation: "Quando a chamada recursiva não reduz o problema, o caso-base não é atingido. Mesmo uma recursão correta tem limite prático de profundidade em Python. Para entradas muito grandes, uma solução iterativa pode usar menos memória e evitar RecursionError."
+        },
+        {
+          title: "Recursão pode repetir trabalho",
+          lead: "Uma definição simples nem sempre é eficiente: Fibonacci recursivo calcula os mesmos valores várias vezes.",
+          leftTitle: "CRESCIMENTO",
+          leftItems: ["Cada chamada cria duas novas chamadas", "O número total cresce exponencialmente", "Memoização guarda resultados já obtidos"],
+          codeTitle: "CACHE DE RESULTADOS",
+          code: "from functools import cache\n\n@cache\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\n# Cada fib(n) é calculado uma vez",
+          explanation: "Sem cache, fib(5) volta a calcular fib(3) e fib(2) em ramos diferentes. Memoização associa argumentos aos resultados já calculados. Com cache, o algoritmo passa a fazer trabalho linear nos valores até n, embora continue a usar a pilha recursiva."
+        },
+        {
+          title: "Dividir e conquistar",
+          lead: "Alguns algoritmos recursivos dividem um problema em partes, resolvem cada parte e combinam os resultados.",
+          leftTitle: "EXEMPLOS",
+          leftItems: ["Quicksort particiona em torno de um pivô", "Merge sort combina listas ordenadas", "Torres de Hanói reduz o número de discos"],
+          codeTitle: "TORRES DE HANÓI",
+          code: "def hanoi(n, origem, destino, auxiliar):\n    if n == 0:\n        return\n    hanoi(n-1, origem, auxiliar, destino)\n    mover(origem, destino)\n    hanoi(n-1, auxiliar, destino, origem)\n\n# Movimentos mínimos: 2**n - 1",
+          explanation: "Para mover n discos, primeiro movem-se n−1 para uma haste auxiliar, move-se o maior e, por fim, movem-se os n−1 para o destino. A recorrência T(n)=2T(n−1)+1 explica os 2ⁿ−1 movimentos. Cada algoritmo precisa ainda de justificar os seus casos-base e invariantes."
+        }
+      ]),
+      ...makeChapter("06 · Map, filter e reduce", [
+        {
+          title: "Funções aplicadas a iteráveis",
+          lead: "map, filter e reduce recebem uma função e um conjunto de valores para transformar, selecionar ou acumular.",
+          leftTitle: "TRÊS PERGUNTAS DIFERENTES",
+          leftItems: ["map: qual o novo valor de cada elemento?", "filter: que elementos devem ficar?", "reduce: como combinar tudo num resultado?"],
+          codeTitle: "IMPORTAR REDUCE",
+          code: "from functools import reduce\n\nvalores = [1, 2, 3, 4]\n\n# map -> novos valores\n# filter -> subconjunto\n# reduce -> valor acumulado",
+          explanation: "Estas operações são de ordem superior porque recebem outras funções como argumentos. Escolher entre elas depende do resultado pretendido: uma sequência transformada, uma sequência filtrada ou um único valor acumulado."
+        },
+        {
+          title: "map transforma cada elemento",
+          lead: "map aplica a mesma função a cada elemento e produz os resultados na ordem de entrada.",
+          leftTitle: "TRANSFORMAÇÕES",
+          leftItems: ["O número de resultados corresponde aos elementos", "A função recebe um elemento de cada vez", "Python 3 devolve um iterador preguiçoso"],
+          codeTitle: "CONVERTER PARA TEXTO",
+          code: "valores = [10, 20, 30]\ntextos = map(str, valores)\n\nprint(next(textos))  # '10'\nprint(list(textos))  # ['20', '30']",
+          explanation: "O primeiro next consome o primeiro elemento. A conversão para list consome os restantes; não reinicia o iterador. Se precisares dos valores mais do que uma vez, guarda uma lista em vez de reutilizar um iterador já consumido."
+        },
+        {
+          title: "filter seleciona elementos",
+          lead: "filter mantém os elementos para os quais a função predicado devolve um valor verdadeiro.",
+          leftTitle: "PREDICADO",
+          leftItems: ["Recebe cada elemento", "Devolve True para manter", "O iterador é consumido quando percorrido"],
+          codeTitle: "SELECIONAR PARES",
+          code: "numeros = [1, 2, 3, 4, 5, 6]\npares = filter(\n    lambda n: n % 2 == 0,\n    numeros\n)\n\nprint(list(pares))  # [2, 4, 6]",
+          explanation: "O predicado pergunta se o resto da divisão por dois é zero. Só os elementos pares são mantidos. Se a transformação também for necessária, aplica map depois do filter ou usa uma compreensão que mostre as duas operações claramente."
+        },
+        {
+          title: "reduce acumula um resultado",
+          lead: "reduce combina dois valores de cada vez, transportando o resultado parcial para o elemento seguinte.",
+          leftTitle: "VALOR INICIAL",
+          leftItems: ["Sem inicial, começa no primeiro elemento", "Com iterável vazio e sem inicial ocorre TypeError", "Para somar, normalmente prefere sum"],
+          codeTitle: "SOMAR COM UM ACUMULADOR",
+          code: "from functools import reduce\n\nvalores = [1, 2, 3, 4]\ntotal = reduce(\n    lambda acumulado, n: acumulado + n,\n    valores,\n    0\n)\n# total == 10",
+          explanation: "A operação começa em zero, combina com 1, depois com 2, com 3 e com 4. O valor inicial também define o resultado para uma entrada vazia. Embora reduce seja geral, sum comunica melhor a intenção quando o objetivo é somar números."
+        },
+        {
+          title: "Compor operações sem perder clareza",
+          lead: "Uma transformação e um filtro podem ser encadeados ou escritos como uma compreensão equivalente.",
+          leftTitle: "COMPARAR FORMAS",
+          leftItems: ["filter primeiro reduz a entrada", "map transforma os elementos selecionados", "Compreensões são muitas vezes mais legíveis"],
+          codeTitle: "FILTRAR E ELEVAR AO QUADRADO",
+          code: "numeros = [1, 2, 3, 4, 5]\n\nresultado = [n * n for n in numeros\n             if n % 2 == 0]\n\n# Equivalente a filter seguido de map\n# resultado == [4, 16]",
+          explanation: "A compreensão diz diretamente: para cada n em numeros, inclui n*n se n for par. As versões com map e filter mantêm a avaliação preguiçosa; a compreensão cria a lista de imediato. Escolhe pelo equilíbrio entre memória e legibilidade."
+        },
+        {
+          title: "Erros frequentes com iteradores",
+          lead: "Um iterador representa uma passagem pelos valores, não uma coleção reutilizável.",
+          leftTitle: "CONFIRMAR",
+          leftItems: ["Uma segunda passagem pode estar vazia", "list(iterator) consome o iterador", "Não materializes listas grandes sem necessidade"],
+          codeTitle: "CONSUMO DE UM ITERADOR",
+          code: "dobros = map(lambda n: n * 2,\n             [1, 2, 3])\n\nprimeira = list(dobros)\nsegunda = list(dobros)\n\nprint(primeira)  # [2, 4, 6]\nprint(segunda)   # []",
+          explanation: "Depois da primeira conversão para lista, map já entregou todos os elementos. Para repetir o cálculo, cria outro map a partir da fonte original ou guarda a lista produzida. Para fluxos enormes, consumir incrementalmente evita manter todos os resultados em memória."
+        }
+      ]),
       {
         chapter: "Síntese",
-        title: "Estrutura, algoritmo, verificação",
-        lead: "Identifica como os dados estão organizados, escolhe uma operação adequada e confirma o resultado com exemplos.",
-        leftTitle: "ESCOLHE A FERRAMENTA",
-        leftItems: ["Associações por nome: dicionário", "Elementos únicos: conjunto", "Dados ordenados: pesquisa binária", "Subproblemas menores: recursão"],
-        codeTitle: "RESUMO DO FLUXO",
-        code: "compreender os dados\n→ escolher a estratégia\n→ testar casos normais\n→ verificar casos-limite"
+        title: "Juntar estrutura, algoritmo e verificação",
+        lead: "A ferramenta certa depende da forma dos dados, da operação necessária e das garantias exigidas.",
+        leftTitle: "PERGUNTAS DE REVISÃO",
+        leftItems: ["Preciso de associações? Escolho um dicionário", "Preciso de unicidade e pertença? Considero um set", "A pesquisa binária exige ordem", "A recursão exige progresso e caso-base"],
+        codeTitle: "ANTES DE TERMINAR",
+        code: "1. identificar a entrada\n2. escolher a estrutura\n3. definir o algoritmo\n4. avaliar o custo\n5. testar limites",
+        explanation: "Ao rever qualquer exercício, descreve primeiro o formato dos dados. Explica depois a estratégia, verifica as pré-condições, estima o custo e testa exemplos pequenos, vazios, repetidos e ausentes. Essa sequência liga os seis temas a decisões concretas de programação."
       }
     ];
     let current = 0;
     function renderSlide() {
       const slide = slides[current];
       const content = document.querySelector("#slide");
-      const items = slide.leftItems.map((item) => `<li>${item}</li>`).join("");
+      const escapeHtml = (value) => String(value).replace(/[&<>"]/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+      })[char]);
+      const items = slide.leftItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
       content.innerHTML = `
         <section class="slide ${current === 0 ? "intro" : ""}" data-slide="${current}">
-          <p class="eyebrow">${String(current).padStart(2, "0")} · ${slide.chapter}</p>
-          <h1>${slide.title}</h1>
-          <p class="lead">${slide.lead}</p>
+          <p class="eyebrow">${String(current).padStart(2, "0")} / ${slides.length} · ${escapeHtml(slide.chapter)}</p>
+          <h1>${escapeHtml(slide.title)}</h1>
+          <p class="lead">${escapeHtml(slide.lead)}</p>
           <div class="columns">
-            <section class="panel"><h2>${slide.leftTitle}</h2><ul>${items}</ul></section>
-            <section class="panel code-panel"><h2>${slide.codeTitle}</h2><pre>${slide.code}</pre></section>
+            <section class="panel"><h2>${escapeHtml(slide.leftTitle)}</h2><ul>${items}</ul></section>
+            <section class="panel code-panel"><h2>${escapeHtml(slide.codeTitle)}</h2><pre>${escapeHtml(slide.code)}</pre></section>
           </div>
+          <section class="explanation"><h2>Explicação detalhada</h2><p>${escapeHtml(slide.explanation)}</p></section>
         </section>`;
       document.querySelector("#counter").textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
       document.querySelector("#progress").style.width = `${((current + 1) / slides.length) * 100}%`;
@@ -167,6 +464,10 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight" && current < slides.length - 1) {
         current += 1;
+        renderSlide();
+      }
+      if (event.key === "ArrowLeft" && current > 0) {
+        current -= 1;
         renderSlide();
       }
     });

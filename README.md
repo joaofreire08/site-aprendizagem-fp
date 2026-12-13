@@ -17,7 +17,7 @@ Também podes abrir `index.html` diretamente, embora um servidor local seja reco
 ## O que inclui
 
 - Seis módulos de estudo, com explicações, exemplos Python e perguntas de recuperação ativa.
-- Videoaula visual em WebM com capítulos e transcrição dos seis temas, além de uma apresentação interativa.
+- Videoaula visual aprofundada em WebM, com 39 ecrãs explicativos, exemplos de código e apresentação interativa para os seis temas.
 - Banco estático de 206 perguntas distintas, com quatro opções e explicação da resposta.
 - Cada tentativa seleciona 20 perguntas sem repetição; a ordem das perguntas e das opções é baralhada.
 - Resultado em percentagem, revisão das respostas e histórico local no navegador.
