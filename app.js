@@ -79,7 +79,7 @@ const lessons = [
 ];
 
 const $ = (selector) => document.querySelector(selector);
-const views = ["home", "study", "quiz", "method"];
+const views = ["home", "study", "practice", "quiz", "method"];
 const bank = window.QUESTION_BANK;
 let currentQuiz = [];
 let currentIndex = 0;
@@ -109,6 +109,93 @@ function renderLessons() {
     </button>`).join("");
 }
 
+const practiceExercises = [
+  {
+    topic: "ficheiros", title: "Contagem de linhas",
+    prompt: "Completa o programa para contar quantas linhas existem em dados.txt.",
+    starter: "with open('dados.txt', 'r', encoding='utf-8') as f:\n    contador = 0\n    # escreve aqui",
+    solution: "with open('dados.txt', 'r', encoding='utf-8') as f:\n    contador = 0\n    for linha in f:\n        contador += 1\nprint(contador)",
+    result: "Para um ficheiro com 5 linhas: 5"
+  },
+  {
+    topic: "ficheiros", title: "Escrita segura",
+    prompt: "Abre notas.txt em modo de acrescentar e escreve uma linha nova.",
+    starter: "texto = 'Nova nota\\n'\n# escreve aqui",
+    solution: "texto = 'Nova nota\\n'\nwith open('notas.txt', 'a', encoding='utf-8') as f:\n    f.write(texto)",
+    result: "A linha fica no final do ficheiro."
+  },
+  {
+    topic: "dicionarios", title: "Tabela de frequências",
+    prompt: "Atualiza a contagem de cada palavra numa lista.",
+    starter: "contagens = {}\nfor palavra in palavras:\n    # escreve aqui",
+    solution: "contagens = {}\nfor palavra in palavras:\n    contagens[palavra] = contagens.get(palavra, 0) + 1",
+    result: "['a', 'b', 'a'] → {'a': 2, 'b': 1}"
+  },
+  {
+    topic: "dicionarios", title: "Consulta opcional",
+    prompt: "Obtém a nota de 'Ana' ou devolve 0 quando não existir.",
+    starter: "notas = {'Rui': 17, 'Inês': 15}\n# escreve aqui",
+    solution: "notas = {'Rui': 17, 'Inês': 15}\nnota = notas.get('Ana', 0)",
+    result: "nota == 0"
+  },
+  {
+    topic: "conjuntos", title: "Alunos comuns",
+    prompt: "Descobre os alunos que estão inscritos em Python e em Robótica.",
+    starter: "python = {'Ana', 'Rui', 'Inês'}\nrobotica = {'Rui', 'João'}\n# escreve aqui",
+    solution: "python = {'Ana', 'Rui', 'Inês'}\nrobotica = {'Rui', 'João'}\nambos = python & robotica",
+    result: "{'Rui'}"
+  },
+  {
+    topic: "conjuntos", title: "Diferença simétrica",
+    prompt: "Obtém os elementos presentes em apenas um dos conjuntos.",
+    starter: "A = {1, 2, 3}\nB = {3, 4}\n# escreve aqui",
+    solution: "A = {1, 2, 3}\nB = {3, 4}\nresultado = A ^ B",
+    result: "{1, 2, 4}"
+  },
+  {
+    topic: "pesquisa_ordenacao", title: "Ordenação por chave",
+    prompt: "Ordena nomes pelo respetivo comprimento.",
+    starter: "nomes = ['Rui', 'Inês', 'João']\n# escreve aqui",
+    solution: "nomes = ['Rui', 'Inês', 'João']\nordenados = sorted(nomes, key=len)",
+    result: "['Rui', 'Inês', 'João']"
+  },
+  {
+    topic: "pesquisa_ordenacao", title: "Pesquisa binária",
+    prompt: "Usa bisect_left para encontrar a posição de inserção de 4.",
+    starter: "from bisect import bisect_left\nvalores = [1, 3, 5, 7]\n# escreve aqui",
+    solution: "from bisect import bisect_left\nvalores = [1, 3, 5, 7]\nposicao = bisect_left(valores, 4)",
+    result: "posicao == 2"
+  },
+  {
+    topic: "recursao", title: "Soma até n",
+    prompt: "Implementa uma função recursiva que soma todos os inteiros de n até 0.",
+    starter: "def soma(n):\n    # escreve aqui",
+    solution: "def soma(n):\n    if n == 0:\n        return 0\n    return n + soma(n - 1)",
+    result: "soma(4) → 10"
+  },
+  {
+    topic: "recursao", title: "Caso-base",
+    prompt: "Completa uma função que devolve 1 para n igual a zero.",
+    starter: "def potencia_de_dois(n):\n    # escreve aqui",
+    solution: "def potencia_de_dois(n):\n    if n == 0:\n        return 1\n    return 2 * potencia_de_dois(n - 1)",
+    result: "potencia_de_dois(3) → 8"
+  },
+  {
+    topic: "funcional", title: "Números pares ao quadrado",
+    prompt: "Filtra os pares e calcula o respetivo quadrado.",
+    starter: "numeros = [1, 2, 3, 4]\n# escreve aqui",
+    solution: "numeros = [1, 2, 3, 4]\npares = filter(lambda n: n % 2 == 0, numeros)\nresultado = list(map(lambda n: n * n, pares))",
+    result: "[4, 16]"
+  },
+  {
+    topic: "funcional", title: "Comprimento das palavras",
+    prompt: "Usa map para produzir uma lista com os comprimentos.",
+    starter: "palavras = ['a', 'sol', 'casa']\n# escreve aqui",
+    solution: "palavras = ['a', 'sol', 'casa']\ncomprimentos = list(map(len, palavras))",
+    result: "[1, 3, 4]"
+  }
+];
+
 function openLesson(id) {
   const lesson = lessons.find((item) => item.id === id);
   if (!lesson) return;
@@ -123,6 +210,28 @@ function openLesson(id) {
       </div>`).join("")}
     <div class="self-check"><strong>Experimenta recordar:</strong> ${lesson.check}</div>`;
   $("#topic-detail").classList.remove("hidden");
+}
+
+function renderPractice(topicId) {
+  const exercises = practiceExercises.filter((exercise) => exercise.topic === topicId);
+  $("#practice-count").textContent = `${exercises.length} ${exercises.length === 1 ? "exercício" : "exercícios"}`;
+  $("#practice-list").innerHTML = exercises.map((exercise, index) => `
+    <article class="practice-card">
+      <div class="practice-header">
+        <span class="practice-number">${String(index + 1).padStart(2, "0")}</span>
+        <h2>${exercise.title}</h2>
+      </div>
+      <p class="practice-prompt">${exercise.prompt}</p>
+      <code class="practice-code">${escapeHtml(exercise.starter)}</code>
+      <div class="practice-actions">
+        <button class="button button-dark practice-reveal" type="button" data-practice="${exercise.topic}">Ver solução</button>
+      </div>
+      <div class="practice-solution hidden">
+        <p><strong>Solução</strong></p>
+        <code class="practice-code">${escapeHtml(exercise.solution)}</code>
+        <p class="practice-result"><strong>Exemplo:</strong> ${exercise.result}</p>
+      </div>
+    </article>`).join("");
 }
 
 function shuffled(items) {
@@ -240,10 +349,10 @@ function finishQuiz() {
   history.push({ score, date: new Date().toISOString() });
   saveHistory(history);
   updateStats();
-  let resultMessage = "Boa tentativa. Revê as explicações e volta a praticar.";
-  if (correctCount >= 18) resultMessage = "Excelente domínio. Continua a intercalar os temas para manter o conhecimento.";
-  else if (correctCount >= 14) resultMessage = "Bom trabalho. Uma revisão espaçada pode consolidar os pontos em falta.";
-  else if (correctCount >= 10) resultMessage = "Estás a construir a base. Usa os erros como pistas para escolher o próximo tema.";
+  let resultMessage = "Resultado concluído.";
+  if (correctCount >= 18) resultMessage = "Resultado muito elevado.";
+  else if (correctCount >= 14) resultMessage = "Resultado na faixa intermédia.";
+  else if (correctCount >= 10) resultMessage = "Resultado com lacunas identificadas.";
   $("#quiz-area").innerHTML = `
     <div class="quiz-progress"><span>RESULTADO</span><span>20 PERGUNTAS</span></div>
     <section class="result-card">
@@ -292,6 +401,17 @@ $("#topic-list").addEventListener("click", (event) => {
   if (card) openLesson(card.dataset.topic);
 });
 $("#start-quiz").addEventListener("click", startQuiz);
+const practiceSelect = $("#practice-topic");
+practiceSelect.innerHTML = lessons.map((lesson) => `<option value="${lesson.id}">${lesson.number} · ${lesson.title}</option>`).join("");
+practiceSelect.addEventListener("change", () => renderPractice(practiceSelect.value));
+$("#practice-list").addEventListener("click", (event) => {
+  const button = event.target.closest(".practice-reveal");
+  if (!button) return;
+  const solution = button.closest(".practice-card").querySelector(".practice-solution");
+  solution.classList.toggle("hidden");
+  button.textContent = solution.classList.contains("hidden") ? "Ver solução" : "Ocultar solução";
+});
+renderPractice(practiceSelect.value);
 $("#today-label").textContent = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 renderLessons();
 validateBank();
