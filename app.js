@@ -112,87 +112,87 @@ function renderLessons() {
 const practiceExercises = [
   {
     topic: "ficheiros", title: "Contagem de linhas",
-    prompt: "Completa o programa para contar quantas linhas existem em dados.txt.",
-    starter: "with open('dados.txt', 'r', encoding='utf-8') as f:\n    contador = 0\n    # escreve aqui",
-    solution: "with open('dados.txt', 'r', encoding='utf-8') as f:\n    contador = 0\n    for linha in f:\n        contador += 1\nprint(contador)",
-    result: "Para um ficheiro com 5 linhas: 5"
+    prompt: "Que código conta as linhas de um ficheiro aberto como f?",
+    options: ["for linha in f:", "f.readline().count()", "len(f)", "f.readlines[0]"],
+    answer: "for linha in f:",
+    explanation: "O objeto de ficheiro é iterável: cada iteração devolve uma linha."
   },
   {
     topic: "ficheiros", title: "Escrita segura",
-    prompt: "Abre notas.txt em modo de acrescentar e escreve uma linha nova.",
-    starter: "texto = 'Nova nota\\n'\n# escreve aqui",
-    solution: "texto = 'Nova nota\\n'\nwith open('notas.txt', 'a', encoding='utf-8') as f:\n    f.write(texto)",
-    result: "A linha fica no final do ficheiro."
+    prompt: "Qual modo acrescenta texto sem apagar o conteúdo anterior?",
+    options: ["a", "w", "r", "x"],
+    answer: "a",
+    explanation: "O modo append escreve no fim do ficheiro e preserva os dados existentes."
   },
   {
     topic: "dicionarios", title: "Tabela de frequências",
-    prompt: "Atualiza a contagem de cada palavra numa lista.",
-    starter: "contagens = {}\nfor palavra in palavras:\n    # escreve aqui",
-    solution: "contagens = {}\nfor palavra in palavras:\n    contagens[palavra] = contagens.get(palavra, 0) + 1",
-    result: "['a', 'b', 'a'] → {'a': 2, 'b': 1}"
+    prompt: "Que expressão obtém a contagem atual de palavra, usando 0 se estiver ausente?",
+    options: ["contagens.get(palavra, 0)", "contagens[palavra]", "contagens.pop(palavra)", "palavra in contagens"],
+    answer: "contagens.get(palavra, 0)",
+    explanation: "get aceita uma chave e um valor predefinido para o caso em que a chave não existe."
   },
   {
     topic: "dicionarios", title: "Consulta opcional",
-    prompt: "Obtém a nota de 'Ana' ou devolve 0 quando não existir.",
-    starter: "notas = {'Rui': 17, 'Inês': 15}\n# escreve aqui",
-    solution: "notas = {'Rui': 17, 'Inês': 15}\nnota = notas.get('Ana', 0)",
-    result: "nota == 0"
+    prompt: "Qual pode ser usada como chave de um dicionário?",
+    options: ["('Ana', 20)", "[1, 2]", "{'Ana'}", "{'nome': 'Ana'}"],
+    answer: "('Ana', 20)",
+    explanation: "O tuplo é hashable se todos os elementos também forem hashable."
   },
   {
     topic: "conjuntos", title: "Alunos comuns",
-    prompt: "Descobre os alunos que estão inscritos em Python e em Robótica.",
-    starter: "python = {'Ana', 'Rui', 'Inês'}\nrobotica = {'Rui', 'João'}\n# escreve aqui",
-    solution: "python = {'Ana', 'Rui', 'Inês'}\nrobotica = {'Rui', 'João'}\nambos = python & robotica",
-    result: "{'Rui'}"
+    prompt: "Se python={'Ana','Rui'} e robotica={'Rui','João'}, que expressão devolve {'Rui'}?",
+    options: ["python & robotica", "python | robotica", "python - robotica", "python ^ robotica"],
+    answer: "python & robotica",
+    explanation: "O operador & calcula a interseção, isto é, os elementos presentes nos dois conjuntos."
   },
   {
     topic: "conjuntos", title: "Diferença simétrica",
-    prompt: "Obtém os elementos presentes em apenas um dos conjuntos.",
-    starter: "A = {1, 2, 3}\nB = {3, 4}\n# escreve aqui",
-    solution: "A = {1, 2, 3}\nB = {3, 4}\nresultado = A ^ B",
-    result: "{1, 2, 4}"
+    prompt: "Para A={1,2,3} e B={3,4}, o que é A ^ B?",
+    options: ["{1, 2, 4}", "{3}", "{1, 2, 3, 4}", "set()"],
+    answer: "{1, 2, 4}",
+    explanation: "A diferença simétrica mantém elementos presentes em apenas um dos conjuntos."
   },
   {
     topic: "pesquisa_ordenacao", title: "Ordenação por chave",
-    prompt: "Ordena nomes pelo respetivo comprimento.",
-    starter: "nomes = ['Rui', 'Inês', 'João']\n# escreve aqui",
-    solution: "nomes = ['Rui', 'Inês', 'João']\nordenados = sorted(nomes, key=len)",
-    result: "['Rui', 'Inês', 'João']"
+    prompt: "Que chamada ordena nomes pelo comprimento?",
+    options: ["sorted(nomes, key=len)", "sorted(nomes, reverse=len)", "nomes.sort(length=True)", "sorted(nomes, key=reverse)"],
+    answer: "sorted(nomes, key=len)",
+    explanation: "key=len faz a comparação usando o comprimento de cada nome."
   },
   {
     topic: "pesquisa_ordenacao", title: "Pesquisa binária",
-    prompt: "Usa bisect_left para encontrar a posição de inserção de 4.",
-    starter: "from bisect import bisect_left\nvalores = [1, 3, 5, 7]\n# escreve aqui",
-    solution: "from bisect import bisect_left\nvalores = [1, 3, 5, 7]\nposicao = bisect_left(valores, 4)",
-    result: "posicao == 2"
+    prompt: "Que pré-condição é necessária para pesquisar por binária?",
+    options: ["Os dados têm de estar ordenados", "Os dados têm de ser uma lista de strings", "A lista não pode estar vazia", "Cada elemento tem de ser único"],
+    answer: "Os dados têm de estar ordenados",
+    explanation: "A comparação do elemento do meio só permite descartar metade do intervalo em dados ordenados."
   },
   {
     topic: "recursao", title: "Soma até n",
-    prompt: "Implementa uma função recursiva que soma todos os inteiros de n até 0.",
-    starter: "def soma(n):\n    # escreve aqui",
-    solution: "def soma(n):\n    if n == 0:\n        return 0\n    return n + soma(n - 1)",
-    result: "soma(4) → 10"
+    prompt: "Qual é o caso-base de factorial(n)?",
+    options: ["n == 0", "n == 1", "n < 0", "n + 1"],
+    answer: "n == 0",
+    explanation: "A definição usada devolve 1 quando n chega a zero."
   },
   {
     topic: "recursao", title: "Caso-base",
-    prompt: "Completa uma função que devolve 1 para n igual a zero.",
-    starter: "def potencia_de_dois(n):\n    # escreve aqui",
-    solution: "def potencia_de_dois(n):\n    if n == 0:\n        return 1\n    return 2 * potencia_de_dois(n - 1)",
-    result: "potencia_de_dois(3) → 8"
+    prompt: "O que acontece sem um caso-base alcançável?",
+    options: ["Ocorrência de RecursionError", "A função converge automaticamente", "Python usa uma base a 0", "O resultado torna-se uma string"],
+    answer: "Ocorrência de RecursionError",
+    explanation: "As chamadas acumulam-se até atingir o limite da pilha de recursão."
   },
   {
     topic: "funcional", title: "Números pares ao quadrado",
-    prompt: "Filtra os pares e calcula o respetivo quadrado.",
-    starter: "numeros = [1, 2, 3, 4]\n# escreve aqui",
-    solution: "numeros = [1, 2, 3, 4]\npares = filter(lambda n: n % 2 == 0, numeros)\nresultado = list(map(lambda n: n * n, pares))",
-    result: "[4, 16]"
+    prompt: "Qual função transforma cada elemento de um iterável?",
+    options: ["map()", "filter()", "reduce()", "sorted()"],
+    answer: "map()",
+    explanation: "map aplica uma função a cada elemento e produz um iterador."
   },
   {
     topic: "funcional", title: "Comprimento das palavras",
-    prompt: "Usa map para produzir uma lista com os comprimentos.",
-    starter: "palavras = ['a', 'sol', 'casa']\n# escreve aqui",
-    solution: "palavras = ['a', 'sol', 'casa']\ncomprimentos = list(map(len, palavras))",
-    result: "[1, 3, 4]"
+    prompt: "Qual função seleciona elementos segundo um predicado?",
+    options: ["filter()", "map()", "len()", "next()"],
+    answer: "filter()",
+    explanation: "filter mantém apenas os elementos para os quais o predicado devolve verdadeiro."
   }
 ];
 
@@ -214,23 +214,21 @@ function openLesson(id) {
 
 function renderPractice(topicId) {
   const exercises = practiceExercises.filter((exercise) => exercise.topic === topicId);
-  $("#practice-count").textContent = `${exercises.length} ${exercises.length === 1 ? "exercício" : "exercícios"}`;
+  $("#practice-count").textContent = `${exercises.length} perguntas`;
   $("#practice-list").innerHTML = exercises.map((exercise, index) => `
-    <article class="practice-card">
+    <article class="practice-card" data-practice-card>
       <div class="practice-header">
         <span class="practice-number">${String(index + 1).padStart(2, "0")}</span>
         <h2>${exercise.title}</h2>
       </div>
       <p class="practice-prompt">${exercise.prompt}</p>
-      <code class="practice-code">${escapeHtml(exercise.starter)}</code>
-      <div class="practice-actions">
-        <button class="button button-dark practice-reveal" type="button" data-practice="${exercise.topic}">Ver solução</button>
+      <div class="practice-options">
+        ${exercise.options.map((option, optionIndex) => `
+          <button class="practice-option" type="button" data-answer="${escapeHtml(option)}" data-answer-index="${optionIndex}">
+            <span>${String.fromCharCode(65 + optionIndex)}.</span> ${escapeHtml(option)}
+          </button>`).join("")}
       </div>
-      <div class="practice-solution hidden">
-        <p><strong>Solução</strong></p>
-        <code class="practice-code">${escapeHtml(exercise.solution)}</code>
-        <p class="practice-result"><strong>Exemplo:</strong> ${exercise.result}</p>
-      </div>
+      <p class="practice-feedback" role="status" hidden></p>
     </article>`).join("");
 }
 
@@ -405,11 +403,24 @@ const practiceSelect = $("#practice-topic");
 practiceSelect.innerHTML = lessons.map((lesson) => `<option value="${lesson.id}">${lesson.number} · ${lesson.title}</option>`).join("");
 practiceSelect.addEventListener("change", () => renderPractice(practiceSelect.value));
 $("#practice-list").addEventListener("click", (event) => {
-  const button = event.target.closest(".practice-reveal");
-  if (!button) return;
-  const solution = button.closest(".practice-card").querySelector(".practice-solution");
-  solution.classList.toggle("hidden");
-  button.textContent = solution.classList.contains("hidden") ? "Ver solução" : "Ocultar solução";
+  const option = event.target.closest(".practice-option");
+  if (!option) return;
+  const card = option.closest("[data-practice-card]");
+  const exerciseIndex = [...$("#practice-list").querySelectorAll("[data-practice-card]")].indexOf(card);
+  if (exerciseIndex < 0) return;
+  const visibleExercises = practiceExercises.filter((exercise) => exercise.topic === practiceSelect.value);
+  const exercise = visibleExercises[exerciseIndex];
+  if (!exercise || card.dataset.answered === "true") return;
+  card.dataset.answered = "true";
+  const correct = option.dataset.answer === exercise.answer;
+  card.querySelectorAll(".practice-option").forEach((button) => {
+    button.disabled = true;
+    if (button.dataset.answer === exercise.answer) button.classList.add("correct");
+  });
+  if (!correct) option.classList.add("incorrect");
+  const feedback = card.querySelector(".practice-feedback");
+  feedback.hidden = false;
+  feedback.textContent = `${correct ? "Resposta correta." : "Resposta incorreta."} ${exercise.explanation}`;
 });
 renderPractice(practiceSelect.value);
 $("#today-label").textContent = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
