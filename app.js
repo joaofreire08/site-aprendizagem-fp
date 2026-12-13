@@ -530,7 +530,6 @@ const practiceExercises = [
     answer: "Define o acumulador inicial",
     explanation: "O valor inicial inicia o acumulador e também define um resultado possível para um iterável vazio."
   }
-  }
 ];
 
 function openLesson(id) {
